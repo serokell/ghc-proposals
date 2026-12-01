@@ -315,7 +315,7 @@ Backwards Compatibility
 
 **Motivation for protocol v2.**
 The original version of this proposal (GHC 9.8, ``semaphore-compat-1.0.0``)
-used POSIX system semaphores, whose shared memory layout is specific to each
+used POSIX system semaphores [6]_, whose shared memory layout is specific to each
 libc implementation.  When GHC (linked against glibc) and ``cabal-install``
 (statically linked against musl) used different libc implementations, the
 incompatible shared memory layouts caused crashes ([20]_, [21]_).
@@ -348,7 +348,7 @@ protocol version 1.
 +---------------------+-----------------------+---------------------------------+
 
 **Compatibility on Windows.**
-On Windows, the Win32 named semaphore mechanism is unchanged between v1
+On Windows, the Win32 named semaphore mechanism [7]_ is unchanged between v1
 and v2, so ``semaphoreVersion`` remains at 1 on Windows.  Because the
 version is 1, ``semaphoreIdentifier`` produces a bare name (no ``v<N>-``
 prefix), matching the format used by v1 clients.  As a result, **all

@@ -215,6 +215,88 @@ class LenientHaskellLexer(HaskellLexer):
         super().__init__(**options)
         self.add_filter(errors_as_text())
 
+
+# -- Proposal metadata -------------------------------------------------------
+
+# Proposals start with metadata directives (``.. author::``,
+# ``.. date-accepted::``, etc.) followed by ``.. header::``, which links to
+# the discussion. Render the metadata as a field list, and the header as a
+# paragraph: Sphinx does not show docutils headers in HTML output.
+
+import re
+
+from docutils.parsers.rst import Directive
+
+metadata_labels = {
+    'author': 'Author',
+    'authors': 'Author',
+    'co-author': 'Co-author',
+    'date-accepted': 'Accepted',
+    'date-amended': 'Amended',
+    'ticket-url': 'Ticket',
+    'implemented': 'Implemented',
+}
+
+ticket_re = re.compile(r'https://gitlab\.haskell\.org/ghc/ghc/(?:-/)?issues/(\d+)$')
+
+def metadata_field(state, lineno, key, text):
+    label = metadata_labels[key]
+    if 'author' in key and re.search(r',|;| and ', text):
+        label += 's'
+    body = nodes.paragraph()
+    if key == 'ticket-url' and text.startswith('http'):
+        match = ticket_re.match(text)
+        body += nodes.reference('', '#' + match[1] if match else text, refuri=text)
+    elif state is None:
+        body += nodes.Text(text)
+    else:
+        inline, messages = state.inline_text(text, lineno)
+        body += inline
+        body += messages
+    return nodes.field('', nodes.field_name('', label), nodes.field_body('', body))
+
+def add_markdown_metadata(app, doctree):
+    """Render the front matter of Markdown proposals, which MyST stores in
+    the environment's metadata, like the reST metadata directives."""
+    docname = app.env.docname
+    if not str(app.env.doc2path(docname)).endswith('.md'):
+        return
+    metadata = app.env.metadata[docname]
+    fields = [metadata_field(None, None, key, str(metadata[key]).strip())
+              for key in metadata_labels if str(metadata.get(key, '')).strip()]
+    section = next(iter(doctree.findall(nodes.section)), None)
+    if fields and section is not None:
+        section.insert(1, nodes.field_list('', *fields, classes=['proposal-metadata']))
+
+class MetadataDirective(Directive):
+    has_content = True
+    optional_arguments = 1
+    final_argument_whitespace = True
+
+    def run(self):
+        text = ' '.join(self.arguments + list(self.content)).strip()
+        if not text:
+            return []
+        field = metadata_field(self.state, self.lineno, self.name, text)
+        # Collect consecutive fields into a single list.
+        siblings = self.state.parent.children
+        if siblings and 'proposal-metadata' in siblings[-1].get('classes', []):
+            siblings[-1] += field
+            return []
+        return [nodes.field_list('', field, classes=['proposal-metadata'])]
+
+class HeaderDirective(Directive):
+    has_content = True
+
+    def run(self):
+        node = nodes.container(classes=['proposal-header'])
+        self.state.nested_parse(self.content, self.content_offset, node)
+        return [node]
+
 def setup(app):
     app.connect('doctree-resolved', rewrite_source_links)
     app.add_lexer('haskell', LenientHaskellLexer)
+    for key in metadata_labels:
+        app.add_directive(key, MetadataDirective)
+    app.add_directive('header', HeaderDirective, override=True)
+    app.connect('doctree-read', add_markdown_metadata)

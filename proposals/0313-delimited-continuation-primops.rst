@@ -288,12 +288,11 @@ accepts a *computation* as an argument rather than a *value*. That is,
 ``prompt#`` and ``control0#`` are properly defined by the following
 reduction rules:
 
--  prompt# *tag* (:raw-latex:`\s`2 -> (# s2, *e* #)) *s1*\  ⟶ (# *s1*,
-   *e* #)
+-  prompt# *tag* (\\s2 -> (# s2, *e* #)) *s1* ⟶ (# *s1*, *e* #)
 
--  | prompt# *tag* *E*\ [control0# *tag* *e*] *s1*\  ⟶ \ *e*
-     (:raw-latex:`\m `s2 -> *E*\ [m s2]) *s1*\ 
-   | where *``E``* contains no intervening prompt# *tag*\ 
+-  | prompt# *tag* *E*\ [control0# *tag* *e*] *s1* ⟶ *e*
+     (\\m s2 -> *E*\ [m s2]) *s1*
+   | where *E* contains no intervening prompt# *tag*
 
 This mimics the semantics of the ``pushPrompt`` operator of Dybvig et
 al., and it allows a continuation to be restored before proceeding with

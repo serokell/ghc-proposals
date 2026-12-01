@@ -1,5 +1,5 @@
 Simplifying static forms
-==============
+========================
 
 .. author:: Simon Peyton Jones
 .. date-accepted:: 2025-12-18

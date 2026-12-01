@@ -1,5 +1,5 @@
 Allow record wildcards for empty records
-==============
+========================================
 
 .. author:: John Ericson (@Ericson2314)
 .. date-accepted:: 2022-07-03

@@ -1,5 +1,5 @@
 As patterns in pattern synonyms
-==============
+===============================
 
 .. author:: Simon Peyton Jones
 .. date-accepted:: 2018-03-18

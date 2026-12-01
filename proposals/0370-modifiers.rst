@@ -1,5 +1,5 @@
 Syntax for Modifiers: a generalization of linear-types syntax
-==============
+=============================================================
 
 .. author:: Richard Eisenberg
 .. date-accepted:: 2020-12-18

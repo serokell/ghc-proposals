@@ -1,5 +1,5 @@
 Generalising Type and Constraint
-==============================
+================================
 
 .. author:: Richard Eisenberg and Simon Peyton Jones
 .. date-accepted:: 2022-07-28

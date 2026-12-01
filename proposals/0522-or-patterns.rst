@@ -132,7 +132,7 @@ N.B.: The new grammar allows Or patterns which bind variables. These will howeve
 .. _2.2:
 
 Static semantics of Or pattern matching
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Or patterns which bind variables are rejected in the renamer.
 
@@ -152,7 +152,7 @@ Then the typing rule for Or patterns is:
 
 
 Dynamic semantics of Or pattern matching
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Informal semantics in the style of `Haskell 2010 chapter 3.17.2: Informal
 Semantics of Pattern Matching
@@ -286,7 +286,7 @@ The main effect of Or patterns is twofold:
 
 
 GADTs & View Patterns
-~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~
 
 With existential quantification and GADTs, patterns can not only bind values, but also equality constraints, dictionaries and existential type variables. We described in `2.2`_ how these new constraints are handled: required constraints of the individual patterns are merged while provided constraints are deleted.
 
@@ -363,7 +363,7 @@ This is an artifact of the layout rule and is not intended to be used.
 When disallowing the unparenthesized syntax ``p1; p2``, we do not see much advantage of the ``;`` separator over the ``|`` separator however, except that the unparenthesized syntax could be added some time in the future.
 
 Binding pattern variables
-~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The `parent proposal <https://github.com/ghc-proposals/ghc-proposals/pull/43>`__ allowed Or patterns to bind variables as long as they are shared by all individual patterns:
 
@@ -379,7 +379,7 @@ This is a non-goal of this proposal: with binding pattern variables come challen
 Future proposals could build on the current one and further specify it to eventually allow binding pattern variables.
 
 Alternative semantics using view patterns
-~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 We think the following semantics in terms of view patterns is equivalent.
 We could define the semantics of Or patterns as a simple desugaring to view
@@ -427,7 +427,7 @@ Or patterns have been fully implemented by `@knothed <https://github.com/knothed
 .. _8.1:
 
 Concrete Implementation
-~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~
 
 This section describes concrete changes that have been made to GHC's grammar (that is, to `Parser.y <https://gitlab.haskell.org/ghc/ghc/-/blob/master/compiler/GHC/Parser.y>`_) to implement the changes proposed in section `2.1`_.
 

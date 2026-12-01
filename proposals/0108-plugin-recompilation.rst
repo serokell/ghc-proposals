@@ -1,5 +1,5 @@
 Refining the plugin recompilation API
-==============
+=====================================
 
 .. author:: Matthew Pickering
 .. date-accepted:: 2018-05-15

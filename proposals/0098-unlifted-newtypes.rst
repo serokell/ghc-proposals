@@ -31,7 +31,7 @@ In GHC Core, the two function shown above would be implemented as casts,
 just as they currently are with lifted newtypes.
 
 Motivation: Fewer Allocations on Decode
-----------
+---------------------------------------
 
 Consider a data type for representing an interval. It may look like this::
 
@@ -78,7 +78,7 @@ However, we can also have a non-allocating implementation of
 ``mapIntervals``. This gives us the best of both worlds.
 
 Motivation: Typed Unlifted Pointers
-----------
+-----------------------------------
 
 Functions that allocate memory often take a callback argument that uses
 the pointer. Consider ``alloca`` from ``Foreign.Marshal.Alloc``::
@@ -108,7 +108,7 @@ And now we have a variant of ``alloca`` that preseves the phantom
 type variable without needlessly boxing the pointer.
 
 Motivation: Typed Unlifted Arrays as a Library
-----------
+----------------------------------------------
 
 Currently, ``ArrayArray#`` offers an unsafe interface that does not keep track
 of the element type. This problem, as well as a proposed solution, is described
@@ -184,7 +184,7 @@ The data constructors of ``UnliftedArray#`` and ``MutableUnliftedArray#`` could
 be hidden to prevent the user from unsafely casting elements.
 
 Proposal Change Specification
-----------
+-----------------------------
 
 The restriction that a ``newtype`` wrap a type of kind ``TYPE LiftedRep``
 would be dropped. It would be replaced by a restriction that the ``newtype``

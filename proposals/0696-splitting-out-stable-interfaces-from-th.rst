@@ -1,5 +1,5 @@
 Splitting out stable interfaces from ``template-haskell``
-========================================================
+=========================================================
 
 .. author:: Teo Camarasu
 .. date-accepted:: 2025-07-27
@@ -96,7 +96,7 @@ We plan to implement this by create compatibility shims using ``CPP`` or ``Patte
 
 .. _advantages:
 Benefits of splitting out ``template-haskell-lift`` and ``template-haskell-quasiquoter``
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Publishing ``template-haskell-lift`` and ``template-haskell-quasiquoter`` will be beneficial both for GHC and the ecosystem.
 
 The biggest benefit is that library authors who are just deriving or using ``Lift`` instances or just exposing ``Quasiquoter``\s no longer need to depend on the entirety of ``template-haskell``.
@@ -158,7 +158,7 @@ But as we have seen, total independence isn't always possible even for these qui
 
 
 Depending on boot libraries from ``template-haskell``
-''''''''''''''''''''''''''''''''''''''''
+'''''''''''''''''''''''''''''''''''''''''''''''''''''
 There is a more subtle benefit for the ``template-haskell`` package. Currently the wide usage of ``Lift`` instances greatly limits the possible dependencies of ``template-haskell``.
 For instance, ``template-haskell`` cannot depend on ``containers`` or ``filepath``, since these libraries depend on ``template-haskell``.
 But if these packages switch to depending on our new packages, then ``template-haskell`` could depend on them.

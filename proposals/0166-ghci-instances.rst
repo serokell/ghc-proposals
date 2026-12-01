@@ -1,5 +1,5 @@
 List instances for a type in GHCi
-==============
+=================================
 
 .. author:: Xavier Denis
 .. date-accepted:: 2018-11-05

@@ -196,7 +196,7 @@ Implementation Plan
 I am not accredited to interfere in GHC's type checking. Hopefully this is a narrowly targetted mod that merely suppresses the rejection message, if the pragma is present in the AST for the signature.
 
 Appendix: BNF diff for appearences of ``{-# AMBIGUOUS #-}``
----------------------------------------------------------
+-----------------------------------------------------------
 
 (The optional ``[ {-# AMBIGUOUS #-} ]`` is the change.)
 ::

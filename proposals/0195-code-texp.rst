@@ -1,5 +1,5 @@
 Make Q (TExp a) into a newtype
-==============
+==============================
 
 
 .. author:: Matthew Pickering

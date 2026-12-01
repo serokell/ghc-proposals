@@ -1,5 +1,5 @@
 Extend ``-Wall`` with ``incomplete-uni-patterns`` and ``incomplete-record-updates``
-==============
+===================================================================================
 
 .. author:: tomjaguarpaw
 .. date-accepted:: 2018-02-07

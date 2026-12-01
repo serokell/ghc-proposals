@@ -49,7 +49,7 @@ the abbreviation is used in other fora (e.g. email, GitHub, etc.) to allow the c
 to find (e.g. with Ctrl+F) the abbreviation within this page.
 
 Language design principles
--------------------
+--------------------------
 
 .. _`#281`: proposals/0281-visible-forall.rst
 .. _`#378`: proposals/0378-dependent-type-design.rst
@@ -433,7 +433,7 @@ Changes, especially significant changes, should be introduced gradually: the sub
 
 
 Warning of upcoming changes (GR3)
-~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 **General rule (GR3)**.  *If we break (GR1), for a compelling reason (GR2), we should whenever possible provide a deprecation cycle, as well as appropriate publicity, so that users are alerted (via warnings) of the upcoming change, have time to adapt, and can raise concerns.*
 

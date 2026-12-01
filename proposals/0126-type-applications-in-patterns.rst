@@ -168,7 +168,7 @@ A possible future proposal that extends as-patterns to allow patterns on both si
 
 
 Open Questions
-------------
+--------------
 * How is the ambiguity with as-patterns resolved?
 
 Alternatives

@@ -19,8 +19,8 @@ discussion of the tradeoffs of accepted or rejecting an individual proposal.
 
 These priniciples are divided into two section:
 
-* `Language design principles <#2language-design-principles>`_ (Section 2)
-* `GHC stability principles <#3GHC-stability-principles>`_ (Section 3)
+* `Language design principles`_ (Section 2)
+* `GHC stability principles`_ (Section 3)
 
 
 How to update these principles

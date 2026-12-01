@@ -215,7 +215,7 @@ The following are the extensions that are uncategorized as of this proposal. The
 
 Extensions that are marked as `Deprecated` must be added to `-Wdeprecated-flags` to emit an appropriate warning on their use.
 
-For all categorizations except for `Deprecated`, the only expected user-facing impact of this proposal is increased documentation and visibility for users. On it's own, this proposal does not impact availability of any feature. Categorization of any particular extension could result in additional consideration per the policy set forth [previously]((https://github.com/ghc-proposals/ghc-proposals/blob/master/proposals/0601-extension-lifecycle-framework.md)).
+For all categorizations except for `Deprecated`, the only expected user-facing impact of this proposal is increased documentation and visibility for users. On it's own, this proposal does not impact availability of any feature. Categorization of any particular extension could result in additional consideration per the policy set forth [previously](https://github.com/ghc-proposals/ghc-proposals/blob/master/proposals/0601-extension-lifecycle-framework.md).
 
 ## 4. Costs and Drawbacks
 

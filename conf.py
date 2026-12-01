@@ -64,6 +64,15 @@ language = 'en'
 # This pattern also affects html_static_path and html_extra_path .
 exclude_patterns = [u'_build', 'Thumbs.db', '.DS_Store', "proposals/0000-template.rst", "proposals/0000-template.md"]
 
+# Proposals that were renumbered left behind stubs pointing to their new
+# location on GitHub. They have no title and are not useful in the rendered
+# docs.
+import glob
+for _stub in glob.glob('proposals/*.rst'):
+    with open(_stub, encoding='utf-8') as _f:
+        if _f.readline().startswith('This document was moved to '):
+            exclude_patterns.append(_stub)
+
 # The name of the Pygments (syntax highlighting) style to use.
 pygments_style = 'sphinx'
 

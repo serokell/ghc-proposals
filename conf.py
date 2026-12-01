@@ -152,3 +152,37 @@ texinfo_documents = [
      author, 'ghc-proposals', 'One line description of project.',
      'Miscellaneous'),
 ]
+
+
+# -- Relative links between source files -------------------------------------
+
+# The proposals link to each other by source file name (e.g.
+# ``proposals/0448-type-variable-scoping.rst``), which works when browsing the
+# repository on GitHub. Rewrite such links to point to the rendered pages, or
+# to GitHub for files that are not part of the build.
+
+import posixpath
+from urllib.parse import urlsplit
+
+from docutils import nodes
+
+github_blob = 'https://github.com/ghc-proposals/ghc-proposals/blob/master/'
+
+def rewrite_source_links(app, doctree, docname):
+    for ref in doctree.findall(nodes.reference):
+        uri = ref.get('refuri')
+        if not uri:
+            continue
+        parts = urlsplit(uri)
+        if parts.scheme or parts.netloc or not parts.path.endswith(('.rst', '.md')):
+            continue
+        path = posixpath.normpath(posixpath.join(posixpath.dirname(docname), parts.path))
+        target = posixpath.splitext(path)[0]
+        anchor = '#' + parts.fragment if parts.fragment else ''
+        if target in app.env.found_docs:
+            ref['refuri'] = app.builder.get_relative_uri(docname, target) + anchor
+        else:
+            ref['refuri'] = github_blob + path + anchor
+
+def setup(app):
+    app.connect('doctree-resolved', rewrite_source_links)

@@ -42,23 +42,17 @@ For example, this definition would become legal.
 
  patttern MP x y <- x@(Just y)
 
-::
-
 Currently this is rejected.  Why?  Because of worries about what this might mean (see #9793) :
 
 ::
 
  f (MP (Just z) v) = e
 
-::
-
 With a "macro-expansion" model of pattern synonyms, that might be equivalent to
 
 ::
 
   f (Just z)@(Just v) = e
-
-::
 
 which is a jolly funny pattern.  But the semantics of pattern synonyms are NOT simply macro-expansion: see `the paper (Section 5) <https://www.microsoft.com/en-us/research/publication/pattern-synonyms/>`_.
 Rather, their semantics is given thus:
@@ -85,8 +79,6 @@ possible to write a pattern synonym that never matches using an as-pattern.  For
 
    f (MP Nothing v) = ...
 
-::
-
 According to the rules, we first match the argument ``v`` against the RHS of the pattern synonym ``x@(Just y)``. Maybe that fails; if so the match fails. Maybe it succeeds, binding ``x`` to ``Just v2`` and ``y`` to ``v2``. Now match the value of ``x`` (namely ``Just v2``) against ``Nothing``. That fails, so the overall match fails. So the rules say that this pattern will never match.
 
 There is nothing wrong with this; it is possible now, and it remains possible.  (GADT patterns can also be guaranteed to fail.)
@@ -108,8 +100,6 @@ Indeed, via a pattern synonym you can get an and-pattern
 ::
 
      pattern And x y <- x@y
-
-::
 
 Now, according to the rules, ``And p1 p2`` will match only if both ``p1`` and ``p2`` match.
 

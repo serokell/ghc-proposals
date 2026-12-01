@@ -175,7 +175,7 @@ as you must then run the plugin in order to decide whether to run the plugin!
 An earlier proposal proposed a single hashing function added as a field to the ``Plugin``
 data type. This has now been changed to this more fine-grained approach where each
 pass computes a suitable hash. It was finally decided by the committee to revert
- to the backwards compatible version.
+to the backwards compatible version.
 
 
 Unresolved Questions

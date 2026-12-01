@@ -81,7 +81,7 @@ Examples
 --------
 
 
-.. code-block: none
+.. code-block:: none
 
   >> :instances Sum f f
   Functor f => Functor (Sum f f)
@@ -89,7 +89,8 @@ Examples
 
 Basic instance lookup:
 
-.. code-block: none
+.. code-block:: none
+
   >> :instances [_]
 
   Show _ => Show [_]
@@ -98,7 +99,8 @@ Basic instance lookup:
 
 Often when dealing with monad stacks, it can be useful to figure out exactly which instances are available for a given type:
 
-.. code-block: none
+.. code-block:: none
+
   >> :instances StateT _s (ReaderT _r IO)
   MonadIO (StateT _s (ReaderT _r IO))
   Functor (StateT _s (ReaderT _r IO))
@@ -132,6 +134,7 @@ Trace Info
 We could annotate the specific location that each instance was provided from.
 
 .. code-block:: none
+
   >> :instances Sum [] []
   ..
   Functor (Sum [] [])    -- (Functor f, Functor g) => Functor (Sum f g) -- Defined in ‘Data.Functor.Sum’

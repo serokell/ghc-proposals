@@ -341,7 +341,7 @@ Effect and Interactions
 * This proposal is fully backward compatible.
 
 * This proposal is forward compatible with more glorious updates to the type/constraint
-  system we might imagine in the future, as we've [detailed elsewhere](https://gitlab.haskell.org/ghc/ghc/-/issues/21623).
+  system we might imagine in the future, as we've `detailed elsewhere <https://gitlab.haskell.org/ghc/ghc/-/issues/21623>`_.
 
 Costs and Drawbacks
 -------------------

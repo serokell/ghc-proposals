@@ -407,7 +407,7 @@ linter's error messages) in the same way.
 Constructors & pattern-matching
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. _`Constructors & pattern-matching`
+.. _`Constructors & pattern-matching`:
 
 Constructors of data types defined with the Haskell'98 syntax
 
@@ -1080,7 +1080,7 @@ With ``-XStrict``::
 Non-variable linear patterns are monomorphic
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-.. _`Non-variable linear patterns are monomorphic`
+.. _`Non-variable linear patterns are monomorphic`:
 
 Variables in non-variable multiplicity-annotated let-patterns are bound to
 monomorphic types (see `Let bindings and polymorphism <#let-bindings-and-polymorphism>`__ for the
@@ -1374,7 +1374,7 @@ Linear wildcard patterns are disallowed.
 Lazy patterns
 ^^^^^^^^^^^^^
 
-.. _`Lazy patterns`
+.. _`Lazy patterns`:
 
 Lazy pattern-matching is only allowed for unrestricted (multiplicity
 ``ω``) patterns: lazy patterns are defined in terms of projections
@@ -1472,7 +1472,7 @@ ostensible use of an unrestricted arrow.
 Let bindings and polymorphism
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. _`Let bindings and polymorphism`
+.. _`Let bindings and polymorphism`:
 
 It's specified that multiplicity annotated non-variable pattern
 bindings are never generalised (see `Non-variable linear patterns are
@@ -2276,7 +2276,7 @@ creates a small complication. Which can be solved in a number of way:
 No annotation on case
 ~~~~~~~~~~~~~~~~~~~~~
 
-.. _`No annotation on case`
+.. _`No annotation on case`:
 
 Instead of having ``case_p`` (see Multiplicities_) we could just have the
 regular ``case`` (which would correspond to ``case_1`` in this
@@ -2443,7 +2443,7 @@ own linearly-threaded token.
 More multiplicities
 ^^^^^^^^^^^^^^^^^^^
 
-.. _`More multiplicities`
+.. _`More multiplicities`:
 
 One central aspect of the proposed system is that it is very easy to
 extend with new multiplicities: add a multiplicity to the

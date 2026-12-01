@@ -614,6 +614,6 @@ Footnotes
 
 .. [19] `https://github.com/haskell/cabal/pull/8557 <https://github.com/haskell/cabal/pull/8557>`_
 
-.. [20] `https://github.com/haskell/cabal/issues/9993`_
+.. [20] `<https://github.com/haskell/cabal/issues/9993>`_
 
-.. [21] `https://gitlab.haskell.org/ghc/ghc/-/issues/25087`_
+.. [21] `<https://gitlab.haskell.org/ghc/ghc/-/issues/25087>`_

@@ -179,7 +179,7 @@ Export the following new definitions from ``Control.Exception.Context``:
 
     displayExceptionContext :: ExceptionContext -> String
 
-.. attach-context:
+.. _attach-context:
 
 Attaching Context to Exceptions
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -345,7 +345,7 @@ In ``GHC.IO``:
         _ <- what
         throwIO $ NoBacktrace (e :: SomeException)
 
-.. hascallstack:
+.. _hascallstack:
 
 ``HasCallStack`` Backtraces for Thrown Exceptions
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -473,7 +473,7 @@ we allow users to opt out of ``WhileHandling`` annotation via ``catchNoAnnotatio
 authors would like to hear users' thoughts on the implications of this design.
 
 
-.. top-level-handler:
+.. _top-level-handler:
 
 Teach top-level handler to use ``displayException``
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -759,7 +759,7 @@ One could also leave these functions as-is at the expense of giving up
 ``HasCallStack`` backtraces on exceptions.
 
 
-.. solver-support:
+.. _solver-support:
 
 Providing solver support for ``ExceptionContext``
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

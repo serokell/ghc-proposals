@@ -42,6 +42,7 @@ Second, we show how our general strategy improves this situation.
 Third, we show the benefits of publishing packages for the specific parts of the interface we describe.
 
 .. _why TH unstable:
+
 Why ``template-haskell`` is unstable
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Template Haskell exposes an interface for manipulating Haskell syntax trees.
@@ -64,6 +65,7 @@ The code had to be changed to pass an extra ``[]`` argument. See: `the PR to yes
 When upgrading GHC, users are often also forced to upgrade to the new GHC bundled ``template-haskell`` library.
 
 .. _why strategy:
+
 Justifying our strategy
 ^^^^^^^^^^^^^^^^^^^^^^^
 Our strategy is informed by the classes of usages of ``template-haskell`` found in the ecosystem. We can divide users as follows:
@@ -95,6 +97,7 @@ This is an important property for any stable package as it allows a user to upgr
 We plan to implement this by create compatibility shims using ``CPP`` or ``PatternSynonyms``.
 
 .. _advantages:
+
 Benefits of splitting out ``template-haskell-lift`` and ``template-haskell-quasiquoter``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Publishing ``template-haskell-lift`` and ``template-haskell-quasiquoter`` will be beneficial both for GHC and the ecosystem.

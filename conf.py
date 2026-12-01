@@ -193,5 +193,28 @@ def rewrite_source_links(app, doctree, docname):
         else:
             ref['refuri'] = github_blob + path + anchor
 
+
+# -- Syntax highlighting -----------------------------------------------------
+
+# Pygments' Haskell lexer does not know about Unicode syntax (``→``, ``∀``),
+# and code blocks often contain pseudo-code (``…``) or GHC error messages
+# (``‘``, ``•``). Render the characters it does not recognise as plain text
+# rather than marking them as errors.
+
+from pygments.filter import simplefilter
+from pygments.lexers.haskell import HaskellLexer
+from pygments.token import Error, Text
+
+@simplefilter
+def errors_as_text(self, lexer, stream, options):
+    for ttype, value in stream:
+        yield (Text if ttype is Error else ttype), value
+
+class LenientHaskellLexer(HaskellLexer):
+    def __init__(self, **options):
+        super().__init__(**options)
+        self.add_filter(errors_as_text())
+
 def setup(app):
     app.connect('doctree-resolved', rewrite_source_links)
+    app.add_lexer('haskell', LenientHaskellLexer)

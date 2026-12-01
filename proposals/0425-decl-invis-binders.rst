@@ -141,7 +141,7 @@ Now let us consider a slightly more complicated example::
   class C (a :: i -> i -> i) where
     p :: P a i
 
-The point of interest here is the ``i`` parameter of ``C``. You will notice two things about it::
+The point of interest here is the ``i`` parameter of ``C``. You will notice two things about it:
 
 1. ``i`` is used as part of a lengthy, syntactically large type (``i -> i -> i``)
 2. ``i`` is also used in the body of the class declaration (in the type of its method)

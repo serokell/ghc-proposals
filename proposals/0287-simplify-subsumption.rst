@@ -319,7 +319,7 @@ Alternatives
    expansion/contraction. Apart from the huge engineering consequences,
    it’s not clear that F-eta as an intermediate language is compatible
    with Haskell, which distinguishes bottom from
-   (:raw-latex:`\x`.bottom).
+   (``\x.bottom``).
 
 Unresolved Questions
 --------------------

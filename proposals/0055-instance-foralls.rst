@@ -7,6 +7,7 @@ More explicit ``forall``\s
 .. implemented:: 8.8
 .. highlight:: haskell
 .. header:: This proposal was `discussed at this pull request <https://github.com/ghc-proposals/ghc-proposals/pull/55>`_.
+.. sectnum::
 .. contents::
 
 On type signatures, users can write ``forall ...`` to explicitly bind type/kind variables.

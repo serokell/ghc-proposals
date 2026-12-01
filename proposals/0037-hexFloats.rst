@@ -7,6 +7,7 @@ Hexadecimal Floats in Haskell
 .. implemented:: 8.4.1
 .. highlight:: haskell
 .. header:: This proposal was `under discussion <https://github.com/ghc-proposals/ghc-proposals/pull/37>`_.
+.. sectnum::
 .. contents::
 
 Currently, Haskell only allows writing floating-point numbers in the decimal format. Unfortunately,

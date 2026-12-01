@@ -7,6 +7,7 @@ Quick Look Impredicativity
 .. implemented:: 9.2
 .. highlight:: haskell
 .. header:: This proposal was `discussed at this pull request <https://github.com/ghc-proposals/ghc-proposals/pull/274>`_.
+.. sectnum::
 .. contents::
 
 

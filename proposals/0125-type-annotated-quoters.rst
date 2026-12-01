@@ -7,6 +7,7 @@ Type Annotated Quoters
 .. implemented::
 .. highlight:: haskell
 .. header:: This proposal was `discussed at this pull request <https://github.com/ghc-proposals/ghc-proposals/pull/125>`_.
+.. sectnum::
 .. contents::
 
 

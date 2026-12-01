@@ -7,6 +7,7 @@ Remove an undocumented `StableName` guarantee
 .. implemented::
 .. highlight:: haskell
 .. header:: This proposal was `discussed at this pull request <https://github.com/ghc-proposals/ghc-proposals/pull/163>`_.
+.. sectnum::
 .. contents::
 
 The ``hashStableName`` function in ``System.Mem.Weak`` is explicitly

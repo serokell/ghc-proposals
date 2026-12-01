@@ -7,6 +7,7 @@ Pattern synonym construction function signatures
 .. implemented::
 .. highlight:: haskell
 .. header:: This proposal was discussed at `this pull request <https://github.com/ghc-proposals/ghc-proposals/pull/42>`_.
+.. sectnum::
 .. contents::
 
 I propose to allow users to add type signatures to the constructor functions

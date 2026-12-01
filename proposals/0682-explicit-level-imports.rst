@@ -333,7 +333,7 @@ off by default in all existing language editions, and
 existing language editions. They have the following effects:
 
 * ``NoImplicitStagePersistence`` disables
-  **path-based cross-stage persistence** (see Section 2.3) altogether.
+  **path-based cross-stage persistence** (see Section 1.3) altogether.
   That is, use of a binding at a
   level other than the level at which it was defined or imported will result in a
   type error.  In particular, bindings imported using traditional ``import``
@@ -419,7 +419,7 @@ sometimes definitions must be put in another module; and imports must be
 annotated with ``splice`` or ``quote``.  The payoff concerns performance, as we now
 describe.
 
-Recall (Section 2.2) that a module ``M`` may be compiled at stage ``R`` (for runtime)
+Recall (Section 1.2) that a module ``M`` may be compiled at stage ``R`` (for runtime)
 or ``C`` (for compile time), or both.  A consequence of ``ExplicitLevelImports`` is
 that we can decide which modules are needed at stage ``R`` and which at stage ``C``,
 **based only on their import declarations**, as follows:

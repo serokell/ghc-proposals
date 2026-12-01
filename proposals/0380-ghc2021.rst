@@ -7,6 +7,7 @@ GHC 2021
 .. implemented:: 9.2
 .. highlight:: haskell
 .. header:: This proposal was `discussed at this pull request <https://github.com/ghc-proposals/ghc-proposals/pull/380>`_.
+.. sectnum::
 .. contents::
 
 Motivation

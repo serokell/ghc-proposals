@@ -7,6 +7,7 @@ Add ``sumToTag#`` primop
 .. implemented::
 .. highlight:: haskell
 .. header:: This proposal was `discussed at this pull request <https://github.com/ghc-proposals/ghc-proposals/pull/369>`_.
+.. sectnum::
 .. contents::
 
 

@@ -7,6 +7,7 @@ Underscores in Numeric Literals
 .. implemented:: 8.6.1
 .. highlight:: haskell
 .. header:: This proposal was `discussed at this pull request <https://github.com/ghc-proposals/ghc-proposals/pull/76>`_.
+.. sectnum::
 .. contents::
 
 GHC supports various numeric literals such as decimal, octal, hexadecimal, binary, and floating point numbers.

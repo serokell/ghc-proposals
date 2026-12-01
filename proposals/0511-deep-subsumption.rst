@@ -7,14 +7,15 @@ Deep Subsumption
 .. implemented:: 9.2.4
 .. highlight:: haskell
 .. header:: This proposal was `discussed at this pull request <https://github.com/ghc-proposals/ghc-proposals/pull/511>`_.
+.. sectnum::
 .. contents::
 
 ``DeepSubsumption`` is a languge extension which allows users to opt-into deep
 subsumption as it existed before GHC-9.0.
 
 
-1. Motivation
--------------
+Motivation
+----------
 
 The `simplified subsumption proposal <https://github.com/ghc-proposals/ghc-proposals/blob/master/proposals/0287-simplify-subsumption.rst>`_
 argued in favour of simplifying the subsumption judgement in GHC's type system, by removing:
@@ -37,8 +38,8 @@ which recovers the previous subsumption rules. This would allow
 users to opt-in to deep subsumption as it was before GHC-9.0.
 
 
-2. Proposed Change Specification
---------------------------------
+Proposed Change Specification
+-----------------------------
 
 We propose to add a language extension ``DeepSubsumption`` which restores the previous deep subsumption behaviour:
 
@@ -58,8 +59,8 @@ will get the benefits of deep subsumption, much like it was implemented prior to
 Note that any project using ``GHC2021`` must also have upgraded to use shallow subsumption, because
 the two features came out in the same GHC release.
 
-2.1 DeepSubsumption is not recommended
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+DeepSubsumption is not recommended
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 The ``DeepSubsumption`` extension is not recommended:
 
@@ -87,8 +88,8 @@ difficult to predict.
 Despite not being recommended, there is no deprecation plan for ``DeepSubsumption``, it will
 be available as an extension indefinitely.
 
-2.2 Warnings
-^^^^^^^^^^^^
+Warnings
+^^^^^^^^
 
 Given that we don't think that using ``DeepSubsumption`` is a good idea, we also
 propose to improve diagnostics to help users migrate to simplified
@@ -110,8 +111,8 @@ subsumption.
 In the text above, "eta-expansion" is a short-hand used in this proposal. The actual
 error message will be crafted to either avoid or introduce this terminology.
 
-3. Examples
------------
+Examples
+--------
 
 In this section we present two case studies about how migrating to simplified
 subsumption has been challenging for users.
@@ -256,15 +257,15 @@ in terms of usability and user-friendliness. This too suggests re-instating the 
 an opt-in by adding a ``DeepSubsumption`` extension.
 
 
-4. Effect and Interactions
---------------------------
+Effect and Interactions
+-----------------------
 
 The ``DeepSubsumption`` language pragma has all the drawbacks identified in
 the simplified subsumption proposal, but crucially allows users to opt-in to
 the drawbacks if their value judgement is different to that of the steering committee.
 
-5. Costs and Drawbacks
-----------------------
+Costs and Drawbacks
+-------------------
 
 * We do not recommend that people use this feature. It makes the language
   more complicated and runtime performance less predictable.
@@ -277,23 +278,23 @@ the drawbacks if their value judgement is different to that of the steering comm
 
 
 
-6. Alternatives
----------------
+Alternatives
+------------
 
 * The alternative is to do nothing. Users will have to accept that simplified subsumption
   is here to stay and update their code appropiately.
 
-7. Unresolved Questions
------------------------
+Unresolved Questions
+--------------------
 
 * We need to decide whether we would want to backport this feature to the 9.2 branch.
 
 
-8. Implementation
--------------------
+Implementation
+--------------
 
 Fortunately, the implementation complexity of adding ``DeepSubsumption`` is modest, and well
 localised.  We already have an MR that implements it: `!8210 <https://gitlab.haskell.org/ghc/ghc/-/merge_requests/8210>`_.
 
-9. Endorsements
----------------
+Endorsements
+------------

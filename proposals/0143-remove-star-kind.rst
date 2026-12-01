@@ -7,6 +7,7 @@ Remove the * kind syntax
 .. implemented::
 .. highlight:: haskell
 .. header:: This proposal was `discussed at this pull request <https://github.com/ghc-proposals/ghc-proposals/pull/143>`_.
+.. sectnum::
 .. contents::
 
 The Haskell Report uses ``*`` to denote the kind of lifted types. As we move

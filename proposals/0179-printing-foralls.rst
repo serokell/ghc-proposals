@@ -7,6 +7,7 @@ Clean up printing of foralls
 .. implemented:: change (1) in 9.0, changes (2) and (3) in 9.2
 .. highlight:: haskell
 .. header:: This proposal was `discussed at this pull request <https://github.com/ghc-proposals/ghc-proposals/pull/179>`_.
+.. sectnum::
 .. contents::
 
 GHC has two infelicities around the way it prints ``forall`` types around visible type application.

@@ -72,8 +72,6 @@ Proposed Change Specification
 -----------------------------
 
 
-.. _2.1:
-
 Changes in the grammar
 ~~~~~~~~~~~~~~~~~~~~~~
 
@@ -83,7 +81,7 @@ This proposal adds one more production to the nonterminal ``pat``: ::
 
     pat -> pat_1; ...; pat_n (n >= 2)
 
-The concrete changes to GHC's grammar (that is, `Parser.y <https://gitlab.haskell.org/ghc/ghc/-/blob/master/compiler/GHC/Parser.y>`_) are given in section `8.1`_.
+The concrete changes to GHC's grammar (that is, `Parser.y <https://gitlab.haskell.org/ghc/ghc/-/blob/master/compiler/GHC/Parser.y>`_) are given in section `8.1 <Concrete Implementation_>`__.
 
 Some examples that this new grammar produces:
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -118,7 +116,7 @@ Unparenthesized Or patterns using layout: ::
      -> 4
     F -> 5
 
-N.B.: Unparenthesized Or patterns only work in some places where patterns are expected (see section `8.1`_). For example, in ::
+N.B.: Unparenthesized Or patterns only work in some places where patterns are expected (see section `8.1 <Concrete Implementation_>`__). For example, in ::
 
   g x = do
     A; B <- x
@@ -127,9 +125,7 @@ N.B.: Unparenthesized Or patterns only work in some places where patterns are ex
 the ``A; B <- x`` is interpreted as two statements. Parentheses would have to be used around ``A; B`` to make it denote an Or pattern.
 
 
-N.B.: The new grammar allows Or patterns which bind variables. These will however be rejected in `2.2`_.
-
-.. _2.2:
+N.B.: The new grammar allows Or patterns which bind variables. These will however be rejected in `2.3 <Static semantics of Or pattern matching_>`__.
 
 Static semantics of Or pattern matching
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -288,7 +284,7 @@ The main effect of Or patterns is twofold:
 GADTs & View Patterns
 ~~~~~~~~~~~~~~~~~~~~~
 
-With existential quantification and GADTs, patterns can not only bind values, but also equality constraints, dictionaries and existential type variables. We described in `2.2`_ how these new constraints are handled: required constraints of the individual patterns are merged while provided constraints are deleted.
+With existential quantification and GADTs, patterns can not only bind values, but also equality constraints, dictionaries and existential type variables. We described in `2.3 <Static semantics of Or pattern matching_>`__ how these new constraints are handled: required constraints of the individual patterns are merged while provided constraints are deleted.
 
 So the following example would not type check because the Or pattern doesn't provide the constraint ``a ~ Int``:
 
@@ -302,13 +298,11 @@ So the following example would not type check because the Or pattern doesn't pro
  foo x (IsInt1 {}; IsInt2 {}) = x + 1
 
 
-Considering view patterns, these do work seamlessly with Or patterns. As specified in `5`_, Or patterns will just merge the required constraints which come from view patterns. This would work: ::
+Considering view patterns, these do work seamlessly with Or patterns. As specified in `2.3 <Static semantics of Or pattern matching_>`__, Or patterns will just merge the required constraints which come from view patterns. This would work: ::
 
  f :: (Eq a, Show a) => a -> a -> Bool
  f a (((== a) -> True); (show -> "yes")) = True
  f _ _ = False
-
-.. _5:
 
 Costs and Drawbacks
 -------------------
@@ -338,12 +332,10 @@ Another great advantage of ``;`` over ``|`` is the use of the layout rule: in a 
 where the Or pattern is implicitly parsed as ``1; 2; 3``.
 This resembles the ``switch/case``-syntax known from languages like C and Java.
 
-.. _6.1:
-
 No unparenthesized Or patterns
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-In `8.1`_, we introduce a harmless change to the ``pattern_synonym_decl`` nonterminal that is required for unparanthesised Or patterns to work with pattern synonyms.
+In `8.1 <Concrete Implementation_>`__, we introduce a harmless change to the ``pattern_synonym_decl`` nonterminal that is required for unparanthesised Or patterns to work with pattern synonyms.
 
 We could avoid this change by *requiring all Or patterns to be parenthesised*. This means, we would amend the Haskell 2010 grammar only by: ::
 
@@ -424,12 +416,10 @@ Implementation Plan
 
 Or patterns have been fully implemented by `@knothed <https://github.com/knothed>`__ and `@sgraf812 <https://github.com/sgraf812>`__ in `MR9229 <https://gitlab.haskell.org/ghc/ghc/-/merge_requests/9229>`__.
 
-.. _8.1:
-
 Concrete Implementation
 ~~~~~~~~~~~~~~~~~~~~~~~
 
-This section describes concrete changes that have been made to GHC's grammar (that is, to `Parser.y <https://gitlab.haskell.org/ghc/ghc/-/blob/master/compiler/GHC/Parser.y>`_) to implement the changes proposed in section `2.1`_.
+This section describes concrete changes that have been made to GHC's grammar (that is, to `Parser.y <https://gitlab.haskell.org/ghc/ghc/-/blob/master/compiler/GHC/Parser.y>`_) to implement the changes proposed in section `2.1 <Changes in the grammar_>`__.
 
 We need to amend both the ``aexp2`` and the ``pat`` nonterminals. In particular, 
 

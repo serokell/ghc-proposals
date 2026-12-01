@@ -7,6 +7,7 @@ Defaults and backpack/hs-boot
 .. implemented:: 9.2.1
 .. highlight:: haskell
 .. header:: This proposal was `discussed at this pull request <https://github.com/ghc-proposals/ghc-proposals/pull/320>`_.
+.. sectnum::
 .. contents::
 
 

@@ -7,6 +7,7 @@ Whitespace-sensitive operator parsing (~, !, @, $, $$, -)
 .. implemented:: 9.0, with the warnings later added in 9.2
 .. highlight:: haskell
 .. header:: This proposal was `discussed at this pull request <https://github.com/ghc-proposals/ghc-proposals/pull/229>`_.
+.. sectnum::
 .. contents::
 
 We propose to simplify GHC internals and the lexical syntax of Haskell by

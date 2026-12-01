@@ -7,6 +7,7 @@ Extend ``-Wall`` with ``incomplete-uni-patterns`` and ``incomplete-record-update
 .. implemented:: 9.2.1
 .. highlight:: haskell
 .. header:: This proposal was `discussed at this pull request <https://github.com/ghc-proposals/ghc-proposals/pull/71>`_.
+.. sectnum::
 .. contents::
 
 Extend ``-Wall`` with ``incomplete-uni-patterns`` and ``incomplete-record-updates``

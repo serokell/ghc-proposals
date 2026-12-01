@@ -7,6 +7,7 @@ UnliftedArray
 .. implemented:: 9.4.1
 .. highlight:: haskell
 .. header:: This proposal was `discussed at this pull request <https://github.com/ghc-proposals/ghc-proposals/pull/112>`_.
+.. sectnum::
 .. contents::
 
 GHC provides an unlifted type ``ArrayArray#``. Similar to how ``Array#`` is an unlifted array

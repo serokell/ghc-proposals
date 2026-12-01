@@ -7,6 +7,7 @@ NoFieldSelectors
 .. implemented:: 9.2
 .. highlight:: haskell
 .. header:: This proposal is `discussed at this pull request <https://github.com/ghc-proposals/ghc-proposals/pull/160>`_.
+.. sectnum::
 .. contents::
 
 Enabling this Language Extension removes the default of Haskell data

@@ -7,6 +7,7 @@ Unlifted Datatypes
 .. implemented:: 9.2
 .. highlight:: haskell
 .. header:: This proposal was `discussed at this pull request <https://github.com/ghc-proposals/ghc-proposals/pull/265>`_.
+.. sectnum::
 .. contents::
 
 This proposal is about enabling users to define new unlifted, boxed data types

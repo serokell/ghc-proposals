@@ -7,6 +7,7 @@ Binding type variables in lambda-expressions
 .. implemented:: 9.10.1
 .. highlight:: haskell
 .. header:: This proposal was `discussed at this pull request <https://github.com/ghc-proposals/ghc-proposals/pull/155>`_.
+.. sectnum::
 .. contents::
 
 .. _`#126`: https://github.com/ghc-proposals/ghc-proposals/pull/126

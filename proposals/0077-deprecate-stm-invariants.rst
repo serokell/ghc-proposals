@@ -7,6 +7,7 @@ Deprecating STM invariant mechanism
 .. implemented:: 8.6
 .. highlight:: haskell
 .. header:: This proposal was `discussed at this pull request <https://github.com/ghc-proposals/ghc-proposals/pull/77>`_.
+.. sectnum::
 .. contents::
 
 The invariant-checking mechanism provided by GHC's ``stm`` library is buggy and

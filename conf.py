@@ -293,6 +293,32 @@ class HeaderDirective(Directive):
         self.state.nested_parse(self.content, self.content_offset, node)
         return [node]
 
+
+# -- Section numbers ---------------------------------------------------------
+
+# Docutils turns the single top-level section of a document into its title,
+# and ``.. sectnum::`` numbers the sections below it: 1, 2, 3, ... Sphinx keeps
+# the title as a section instead, so the title is numbered 1 and the sections
+# below it 1.1, 1.2, 1.3, ... Renumber them the way docutils does.
+
+from docutils.transforms import Transform
+
+class TitleSectionNumbers(Transform):
+    default_priority = 711  # just after docutils' SectNum
+
+    def apply(self):
+        sections = [n for n in self.document.children if isinstance(n, nodes.section)]
+        if len(sections) != 1:
+            return
+        for generated in list(sections[0].findall(nodes.generated)):
+            if 'sectnum' not in generated['classes']:
+                continue
+            if generated.parent is sections[0][0]:
+                generated.parent.remove(generated)
+            else:
+                text = re.sub(r'^(\D*?)\d+\.(?=\d)', r'\1', generated.astext())
+                generated.replace_self(nodes.generated('', text, classes=['sectnum']))
+
 def setup(app):
     app.connect('doctree-resolved', rewrite_source_links)
     app.add_lexer('haskell', LenientHaskellLexer)
@@ -300,3 +326,4 @@ def setup(app):
         app.add_directive(key, MetadataDirective)
     app.add_directive('header', HeaderDirective, override=True)
     app.connect('doctree-read', add_markdown_metadata)
+    app.add_transform(TitleSectionNumbers)

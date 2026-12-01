@@ -7,6 +7,7 @@ OPAQUE pragma
 .. implemented:: 9.4.1
 .. highlight:: haskell
 .. header:: This proposal was `discussed at this pull request <https://github.com/ghc-proposals/ghc-proposals/pull/415>`_.
+.. sectnum::
 .. contents::
 
 To paraphrase

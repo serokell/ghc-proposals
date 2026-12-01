@@ -7,6 +7,7 @@ Lower precedence for {-# UNPACK #-}
 .. implemented:: 8.8
 .. highlight:: haskell
 .. header:: This proposal was `discussed at this pull request <https://github.com/ghc-proposals/ghc-proposals/pull/174>`_.
+.. sectnum::
 .. contents::
 
 The ``{-# UNPACK #-}`` pragma is not valid inside a type but binds more

@@ -7,6 +7,7 @@ The ``Char`` kind
 .. implemented:: 9.2
 .. highlight:: haskell
 .. header:: This proposal was `discussed at this pull request <https://github.com/ghc-proposals/ghc-proposals/pull/387>`_.
+.. sectnum::
 .. contents::
 
 Haskell has support for type-level data in the form of the ``DataKinds``

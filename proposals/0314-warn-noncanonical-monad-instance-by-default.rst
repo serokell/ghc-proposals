@@ -7,6 +7,7 @@ Enable ``-Wnoncanonical-monad-instances`` and ``-Wnoncanonical-monoid-instances`
 .. implemented:: 9.2
 .. highlight:: haskell
 .. header:: This proposal was `discussed at this pull request <https://github.com/ghc-proposals/ghc-proposals/pull/314>`_.
+.. sectnum::
 .. contents::
 
 

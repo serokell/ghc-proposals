@@ -7,6 +7,7 @@ As patterns in pattern synonyms
 .. implemented:: 8.6
 .. highlight:: haskell
 .. header :: This proposal was `discussed at this pull request <https://github.com/ghc-proposals/ghc-proposals/pull/94>`_ and implemented in commit `411a97e2 <https://github.com/ghc/ghc/commit/411a97e2c0083529b4259d0cad8f453bae110dee>`_.
+.. sectnum::
 .. contents::
 
 As-patterns (and n+k patterns) are currently disallowed in unidirectional pattern synonyms.  There is no good reason for this.

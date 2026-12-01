@@ -7,6 +7,7 @@ Overloaded Quotations
 .. implemented:: 9.0
 .. highlight:: haskell
 .. header:: This proposal was `discussed at this pull request <https://github.com/ghc-proposals/ghc-proposals/pull/246>`_.
+.. sectnum::
 .. contents::
 
 

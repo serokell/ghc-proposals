@@ -8,6 +8,7 @@ Make Q (TExp a) into a newtype
 .. implemented:: 9.0
 .. highlight:: haskell
 .. header:: This proposal was `discussed at this pull request <https://github.com/ghc-proposals/ghc-proposals/pull/195>`_.
+.. sectnum::
 .. contents::
 
 I propose to modify the Typed Template Haskell API to make the ``Code`` type

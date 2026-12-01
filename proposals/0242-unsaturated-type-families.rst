@@ -7,6 +7,7 @@ Unsaturated Type Families
 .. implemented::
 .. highlight:: haskell
 .. header:: This proposal was `discussed at this pull request <https://github.com/ghc-proposals/ghc-proposals/pull/242>`_.
+.. sectnum::
 .. contents::
 
 This is a proposal to allow partial application of type families. The idea is

@@ -7,6 +7,7 @@ Sized primitive literals
 .. implemented:: 9.8
 .. highlight:: haskell
 .. header:: This proposal was `discussed at this pull request <https://github.com/ghc-proposals/ghc-proposals/pull/451>`_.
+.. sectnum::
 .. contents::
 
 Add syntax for sized primitive literals (``Int8#``, ``Word32#``, etc.).

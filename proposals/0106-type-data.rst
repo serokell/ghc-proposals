@@ -7,6 +7,7 @@ Define Kinds Without Promotion
 .. implemented:: 9.6
 .. header:: This proposal was `discussed at this pull request <https://github.com/ghc-proposals/ghc-proposals/pull/106>`_.
 .. highlight:: haskell
+.. sectnum::
 .. contents::
 
 

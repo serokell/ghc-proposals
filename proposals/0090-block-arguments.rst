@@ -7,6 +7,7 @@ BlockArguments Extension
 .. implemented:: 8.6.1
 .. highlight:: haskell
 .. header:: This proposal was `discussed at this pull request <https://github.com/ghc-proposals/ghc-proposals/pull/90>`_.
+.. sectnum::
 .. contents::
 
 This document proposes the addition of an extension called ``BlockArguments``. This is a syntactic extension that allows a ``do`` block, a lambda, and a few other syntactic constructs to be written directly as a function argument, without parentheses or a ``$``.

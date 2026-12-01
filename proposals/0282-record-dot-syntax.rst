@@ -7,6 +7,7 @@ Record Dot Syntax
 .. implemented:: 9.2
 .. highlight:: haskell
 .. header:: This proposal was `discussed at this pull request <https://github.com/ghc-proposals/ghc-proposals/pull/282>`_ and  `amended by this pull request <https://github.com/ghc-proposals/ghc-proposals/pull/405>`_ and `this pull request <https://github.com/ghc-proposals/ghc-proposals/pull/668>`_.
+.. sectnum::
 .. contents::
 
 
@@ -20,8 +21,8 @@ proposal
 <https://github.com/ghc-proposals/ghc-proposals/blob/master/proposals/0158-record-set-field.rst>`__
 more accessible, improving the user experience.
 
-1. Motivation
--------------
+Motivation
+----------
 
 In almost every programming language we write ``a.b`` to mean the ``b``
 field of the ``a`` record expression. In Haskell that becomes ``b a``,
@@ -62,8 +63,8 @@ records was considered the most severe problem, and without devising the
 scheme presented here, wouldn’t be using Haskell. The feature enjoys
 universal popularity with users.
 
-2. Proposed Change Specification
---------------------------------
+Proposed Change Specification
+-----------------------------
 
 For the specification we focus on the changes to the parsing rules, and
 the desugaring, with the belief the type checking and renamer changes
@@ -71,10 +72,10 @@ required are an unambiguous consequences of those.
 
 The prototype implements the parsing scheme presented here. More
 information about the prototype is available in `this
-section <#91-prototype>`__.
+section <Prototype_>`__.
 
-2.1 Definitions
-~~~~~~~~~~~~~~~
+Definitions
+~~~~~~~~~~~
 
 For what follows, we use these informal definitions:
 
@@ -83,8 +84,8 @@ For what follows, we use these informal definitions:
 * A **field update** is an expression like ``r{a = 12}`` or ``r{a.b = "foo"}``;
 * A **punned field update** is an expression like ``r{a}`` or ``r{a.b}`` (here it is understood that ``b`` is a variable bound in the environment of the expression and only valid syntax if the ``NamedFieldPuns`` language extension is in effect).
 
-2.2 Language extensions
-~~~~~~~~~~~~~~~~~~~~~~~
+Language extensions
+~~~~~~~~~~~~~~~~~~~
 
 This proposal adds new language extensions ``OverloadedRecordDot`` and
 ``OverloadedRecordUpdate``.
@@ -120,8 +121,8 @@ This proposal adds new language extensions ``OverloadedRecordDot`` and
   where the last chunk is not a valid variable name, e.g. ``e { type }`` and
   ``e { Uppercase }`` are invalid.
 
-2.3 Lexing
-~~~~~~~~~~
+Lexing
+~~~~~~
 
 A new token case ``ITproj Bool`` is introduced. When the
 ``OverloadedRecordDot`` extension is enabled occurences of operator
@@ -142,8 +143,8 @@ loose infix ``ITdot``        function composition ``f . g``
 No ``ITproj`` tokens will ever be issued if ``OverloadedRecordDot`` is
 not enabled.
 
-2.4 Parsing
-~~~~~~~~~~~
+Parsing
+~~~~~~~
 
 We use these notations:
 
@@ -263,8 +264,8 @@ normal record data constructors, but they are permitted in selection and update
 syntax. This is useful because the user may define a custom ``HasField``
 instance that makes a virtual field ``type`` available.
 
-2.5 Precedence
-~~~~~~~~~~~~~~
+Precedence
+~~~~~~~~~~
 
 ``M.x`` is parsed as a qualified name ``x`` in the module ``M``, not a selection
 of the field ``x`` from the nullary data constructor ``M``.  If the latter
@@ -295,11 +296,11 @@ Expression     Interpretation
 ============== ===================
 
 
-3. Examples
------------
+Examples
+--------
 
-3.1 Summary
-~~~~~~~~~~~
+Summary
+~~~~~~~
 
 In the event the language extensions ``OverloadedRecordDot`` and
 ``OverloadedRecordUpdate`` are enabled,
@@ -324,8 +325,8 @@ Expression              Equivalent
 ======================= ==================================
 
 
-3.2 Extended example
-~~~~~~~~~~~~~~~~~~~~
+Extended example
+~~~~~~~~~~~~~~~~
 
 This is a record type with functions describing a study ``Class`` (*Oh!
 Pascal, 2nd ed. Cooper & Clancy, 1985*).
@@ -372,8 +373,8 @@ Those tests include infix applications, polymorphic data types,
 interoperation with other extensions and more.
 
 
-3.3 Reserved keywords and other special field names
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Reserved keywords and other special field names
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The very general definition of *field* means that the following is accepted:
 
@@ -422,8 +423,8 @@ The following continue to be rejected:
    z = foo { type }                    -- Error: field punning cannot be used with non-variable identifiers
 
 
-3.4 Fields whose names are operator symbols
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Fields whose names are operator symbols
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Where a field name is an operator symbol, the field name can be written in double quotes, for example: ::
 
@@ -436,8 +437,8 @@ Where a field name is an operator symbol, the field name can be written in doubl
     y = t { "+++" = 2 }    -- With OverloadedRecordUpdate
 
 
-4. Effect and Interactions
---------------------------
+Effect and Interactions
+-----------------------
 
 **Polymorphic updates:** When enabled, this extension takes the
 ``a{b=c}`` syntax and uses it to mean ``setField``. The biggest
@@ -485,11 +486,11 @@ any other extensions. It is often likely to be used in conjunction
 with either the ``NoFieldSelectors`` extension or\
 ``DuplicateRecordFields``.
 
-5. Costs and Drawbacks
-----------------------
+Costs and Drawbacks
+-------------------
 
 The implementation of this proposal adds code to the compiler, but not a
-huge amount. Our `prototype <#91-prototype>`__ shows the essence of the
+huge amount. Our `prototype <Prototype_>`__ shows the essence of the
 parsing changes, which is the most complex part.
 
 If this proposal becomes widely used then it is likely that all Haskell
@@ -520,8 +521,8 @@ is possible to use the ``&`` function from ``Base`` or do either of:
    let temp = myexpression.field1.field2.field3
    in temp.field4.field5
 
-6. Alternatives to this proposal
---------------------------------
+Alternatives to this proposal
+-----------------------------
 
 Instead of this proposal, we could do any of the following:
 
@@ -538,7 +539,7 @@ Instead of this proposal, we could do any of the following:
   and for many projects that complexity is undesirable. In many ways
   lenses let you abstract over record fields, but Haskell has
   neglected the “unabstracted” case of concrete fields. Moreover, as
-  it has been `previously mentioned <#Effect-and-Interactions>`__,
+  it has been `previously mentioned <Effect and Interactions_>`__,
   this proposal is orthogonal to lens and can actually benefit lens
   users.
 -  The `DuplicateRecordFields
@@ -581,11 +582,11 @@ Instead of this proposal, we could do any of the following:
 All these approaches are currently used, and represent the “status quo”,
 where Haskell records are considered not fit for purpose.
 
-7. Alternatives within this proposal
-------------------------------------
+Alternatives within this proposal
+---------------------------------
 
-7.1 Should the extensions imply ``NoFieldSelectors`` or another extension?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Should the extensions imply ``NoFieldSelectors`` or another extension?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Typically the extensions will be used in conjunction with
 ``NoFieldSelectors``, but ``DuplicateRecordFields`` would work too. Of
@@ -596,8 +597,8 @@ enabling the extensions should ideally not break normal code, so
 we leave everything distinct (after `being convinced
 <https://github.com/ghc-proposals/ghc-proposals/pull/282#issuecomment-547641588>`__).
 
-7.2 Should a syntax be provided for modification?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Should a syntax be provided for modification?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Earlier versions of this proposal contained a modify field syntax of the
 form ``a{field * 2}``. While appealing, there is a lot of syntactic
@@ -606,26 +607,26 @@ others being proposed. None of these syntax variations are immediately
 clear to someone not familiar with this proposal. To be conservative, we
 leave this feature out.
 
-7.3 Should there be update sections?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Should there be update sections?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 There are no update sections. Should ``({a=})``, ``({a=b})`` or
 ``(.fld=)`` be an update section? While nice, we leave this feature out.
 
-7.4 Should pattern matching be extended?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Should pattern matching be extended?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 We do not extend pattern matching, although it would be possible for
 ``P{foo.bar=Just x}`` to be defined.
 
-7.5 Will whitespace sensitivity become worse?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Will whitespace sensitivity become worse?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 We’re not aware of qualified modules giving any problems, but it’s
 adding whitespace sensitivity in one more place.
 
-7.6 Should a new update syntax be added?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Should a new update syntax be added?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 One suggestion is that record updates remain as normal, but
 ``a { .foo = 1 }`` be used to indicate the new forms of updates. While
@@ -634,8 +635,8 @@ forms of update both of which fail in different corner cases. Instead,
 we recommend use of ``C{foo}`` as a pattern (with ``-XNamedFieldPuns``)
 to extract fields if necessary.
 
-7.7 Why two extensions and not just one?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Why two extensions and not just one?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Things we could have done instead:
 
@@ -663,16 +664,16 @@ NB: the difference between (2) and (3) is tiny: only whether we have ``Overloade
 
 
 
-7.8 Why not make ``RecordDotSyntax`` part of this proposal?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Why not make ``RecordDotSyntax`` part of this proposal?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 We think ``RecordDotSyntax`` will enable these extensions plus some
 extension that allows multiple field names, e.g. ``NoFieldSelectors``.
 Which final extension that is has not yet been determined.
 
 
-7.9 Why permit field names that are not valid in record declarations?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Why permit field names that are not valid in record declarations?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Haskell requires record field names in record declarations, construction and
 pattern-matching to begin with a lowercase letter and not be a reserved
@@ -707,16 +708,16 @@ causes difficulties:
   merely move the inconsistency around.
 
 
-8. Unresolved issues
---------------------
+Unresolved issues
+-----------------
 
 None.
 
-9. Implementation Plan
-----------------------
+Implementation Plan
+-------------------
 
-9.1 Prototype
-~~~~~~~~~~~~~
+Prototype
+~~~~~~~~~
 
 To gain confidence these changes integrate as expected `a
 prototype <https://gitlab.haskell.org/shayne-fletcher-da/ghc/-/tree/record-dot-syntax-4.1>`__
@@ -729,8 +730,8 @@ July 2021: More tests are now available in the GHC tree, e.g.
 `RecordDotSyntax1.hs
 <https://gitlab.haskell.org/ghc/ghc/-/blob/master/testsuite/tests/parser/should_run/RecordDotSyntax1.hs>`__.
 
-9.2 Who will provide an implementation?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Who will provide an implementation?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 If accepted, the proposal authors would be delighted to provide an
 implementation. Implementation depends on the implementation of `the

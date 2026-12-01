@@ -7,6 +7,7 @@ Overhaul deriving instances for empty data types
 .. implemented:: 8.4
 .. highlight:: haskell
 .. header:: This proposal was `discussed at this pull request <https://github.com/ghc-proposals/ghc-proposals/pull/63>`_.
+.. sectnum::
 .. contents::
 
 Currently, one can derive class instances for empty data types, i.e., data types that have no constructors, such as ``data Empty``. However, there are a number of warts in GHC's implementation of this feature that make it cumbersome to use.

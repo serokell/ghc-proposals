@@ -487,7 +487,7 @@ When the discussion has ebbed down and the author thinks the proposal is ready, 
 
 `The secretary <#who-is-the-committee>`__ will then label the pull request with
 ``Pending shepherd recommendation`` and start the `committee process
-<#committee-process>`__.  (If this does not happen within a few days, please
+<#committee-process-for-responding-to-a-proposal>`__.  (If this does not happen within a few days, please
 ping the secretary or the committee.)
 
 Who is the committee?

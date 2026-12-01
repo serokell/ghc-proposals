@@ -7,6 +7,7 @@ Stable GADT constructor syntax
 .. implemented::
 .. highlight:: haskell
 .. header:: This proposal was `discussed at this pull request <https://github.com/ghc-proposals/ghc-proposals/pull/402>`_.
+.. sectnum::
 .. contents::
 
 The syntax of GADT constructor declarations is `documented in the User's Guide

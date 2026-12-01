@@ -7,6 +7,7 @@ Delimited continuation primops
 .. implemented:: 9.6.1
 .. highlight:: haskell
 .. header:: This proposal was `discussed at this pull request <https://github.com/ghc-proposals/ghc-proposals/pull/313>`_.
+.. sectnum::
 .. contents::
 
 In recent years, the Haskell community has demonstrated serious interest

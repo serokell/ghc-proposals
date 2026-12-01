@@ -7,6 +7,7 @@ DuplicateRecordFields without ambiguous field access
 .. implemented::
 .. highlight:: haskell
 .. header:: This proposal was `discussed at this pull request <https://github.com/ghc-proposals/ghc-proposals/pull/366>`_.
+.. sectnum::
 .. contents::
 
 This proposal addresses an unsatisfactory aspect of ``DuplicateRecordFields``, namely the unclear rules around when a field selector or update will be accepted, by entirely removing the type-directed name resolution aspect.  This proposal is

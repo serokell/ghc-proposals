@@ -7,6 +7,7 @@ Cleanup lexical structure of numbers and identifiers
 .. implemented:: 9.4
 .. highlight:: haskell
 .. header:: This proposal was `discussed at this pull request <https://github.com/ghc-proposals/ghc-proposals/pull/403>`_.
+.. sectnum::
 .. contents::
 
 

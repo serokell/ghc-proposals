@@ -7,6 +7,7 @@ Allow record wildcards for empty records
 .. implemented:: 9.8
 .. highlight:: haskell
 .. header:: This proposal was `discussed at this pull request <https://github.com/ghc-proposals/ghc-proposals/pull/496>`_.
+.. sectnum::
 .. contents::
 
 Allow record wild cards for empty records.

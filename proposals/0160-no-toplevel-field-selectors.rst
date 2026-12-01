@@ -51,7 +51,7 @@ pattern matching will work as before, as will the disambiguation handled by
 
 Record fields will still be part of a ``Record(..)`` export, or can also be
 named individually. They always have to be associated with the data type though,
-because there is no more toplevel selector (see `Example`_).
+because there is no more toplevel selector (see `Examples`_).
 
 Template Haskell should not rely on the selectors being present, and should use
 named pattern matching instead.

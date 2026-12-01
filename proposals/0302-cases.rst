@@ -1341,8 +1341,7 @@ Alternatives
 
               Different from function equation syntax and from function
               application syntax: you apply as f (Just 34) (Right [])
-              but pattern match with ``\case ``Just 23, Right
-              []
+              but pattern match with ``\case Just 23, Right []``
 
               .. raw:: html
 

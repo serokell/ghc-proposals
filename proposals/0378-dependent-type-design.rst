@@ -23,6 +23,7 @@ can inform the design directions on other proposals.
 
 .. _`#126`: https://github.com/ghc-proposals/ghc-proposals/blob/master/proposals/0126-type-applications-in-patterns.rst
 .. _`#291`: https://github.com/ghc-proposals/ghc-proposals/pull/291/files
+.. _`#378`: https://github.com/ghc-proposals/ghc-proposals/pull/378
 .. _`Type Applications in Patterns`: https://richarde.dev/papers/2018/pat-tyvars/pat-tyvars.pdf
 .. _`#270`: https://github.com/ghc-proposals/ghc-proposals/pull/270
 .. _`#281`: https://github.com/ghc-proposals/ghc-proposals/pull/281

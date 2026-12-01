@@ -51,6 +51,7 @@ to find (e.g. with Ctrl+F) the abbreviation within this page.
 Language design principles
 --------------------------
 
+.. _`#270`: https://github.com/ghc-proposals/ghc-proposals/pull/270
 .. _`#281`: proposals/0281-visible-forall.rst
 .. _`#378`: proposals/0378-dependent-type-design.rst
 .. _`#448`: proposals/0448-type-variable-scoping.rst

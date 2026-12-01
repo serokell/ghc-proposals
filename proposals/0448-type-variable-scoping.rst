@@ -27,6 +27,7 @@ tying together many existing proposals:
 .. _`#378`: https://github.com/ghc-proposals/ghc-proposals/blob/master/proposals/0378-dependent-type-design.rst
 .. _`#402`: https://github.com/ghc-proposals/ghc-proposals/blob/master/proposals/0402-gadt-syntax.rst
 .. _`#420`: https://github.com/ghc-proposals/ghc-proposals/pull/420
+.. _`#448`: https://github.com/ghc-proposals/ghc-proposals/pull/448
 .. _`#523`: https://github.com/ghc-proposals/ghc-proposals/pull/523
 .. _`#556`: https://github.com/ghc-proposals/ghc-proposals/pull/556
 .. _`#604`: https://github.com/ghc-proposals/ghc-proposals/pull/604
